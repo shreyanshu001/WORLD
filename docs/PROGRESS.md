@@ -109,7 +109,15 @@ Run by the agent on the same Pixel_9a emulator, with the same release APK as on 
   - Asked directly on 2026-11-30, the owner chose to delete "Stepu". It was a Puzzle by the owner's account, published at 11:53:40 UTC on 2026-11-21, 7.3 m from where "Device check" stood, with no visits. Soft-deleted the same way.
   - **No World on the development project is published now:** all 29 are `deleted`.
 - **An agent mistake, recorded:** while the app was stuck, the agent set Android's `hide_error_dialogs` to 1 on the emulator. Android then closed the app instead of asking. The setting was deleted again at once (it had been unset), and the app was restarted with the session kept.
+- **One bounded retry on 2026-11-30, stopped.** Conditions changed first:
+  - Six build daemons (Gradle and Kotlin) were stopped on the host, which then had 0.9 GB free.
+  - Google's app, Play Store, YouTube, Photos and Gmail were force-stopped in the guest after boot.
+  - No build or test ran alongside.
+
+  Within minutes of signing in as A, the emulator's swap was back at 806 MB. "System UI isn't responding" survived two Waits, the stop rule set beforehand. Android's ANR record shows System UI's main thread inside its own service start-up (Dagger injection), with another ANR from Gboard; WORLDS had none on this run. **This emulator (2 GB guest on a host with 7.3 GB) cannot carry these checks.** No further attempts; they need a phone. Nothing was created on the live project during the retry, and all 29 Worlds there are `deleted`.
 - **Still not covered:** editing and unpublishing a published World, saving, reporting, a creator page, TalkBack, large text on a device, a slow or missing network, any real-device measurement.
+- **Tester notice drafted:** `docs/TESTER_NOTICE_DRAFT.md`, a proposal for the owner (D-039: "what testers are told"). Not shown in the app and not sent to anyone. It leaves the operator, contact, retention and region as blanks for the owner. Its claims about location were checked against the migrations: the nearby search writes nothing, `unlock_world` writes only the visit and progress rows, and `profiles` has no email column.
+- **Untested change:** the sentence and link added to the spike's notice on 2026-11-26 have no automated test (the spike has no UI tests) and have not been seen on screen, because the emulator build was made before the change.
 - **Pushes:** commits on `phase-1-field-test` reached GitHub within a minute of being made: `0c7693c`, `eb21c9e` and `72d4e66`, each "update by push" from this computer. The agent did not push them, and no git hook or editor setting pushes automatically; VS Code only auto-fetches. Whoever pushes, each commit becomes public in the repository straight away.
 
 ## Emulator attempt of the Phase 1 spike (2026-11-26)
