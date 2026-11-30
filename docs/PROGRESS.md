@@ -81,7 +81,36 @@ Run by the agent on the Android emulator (Pixel 9a image, Android 16, 16 KB memo
   - A first headless boot hung in software graphics; the host GPU worked.
   - Simulated GPS had to be sent continuously while the app waited for a reading.
 - **Also seen:** during a short period when the emulator window was visible, the owner created an account of their own (`@shrey`, non-test email) on the development project. It was left as it is.
-- **Not covered:** the photo picker, editing and unpublishing a published World, saving and reporting, TalkBack, large text on a device, a slow or missing network, and any real-device measurement.
+- **Not covered:** the photo picker, editing and unpublishing a published World, saving and reporting, TalkBack, large text on a device, a slow or missing network, and any real-device measurement. *(2026-11-26: the photo picker is now covered; see the next section.)*
+
+## Emulator app checks, second attempt (2026-11-26 and 2026-11-30)
+
+Run by the agent on the same Pixel_9a emulator, with the same release APK as on 2026-11-24 (`app-x86_64-release.apk`, built after the last app change). The owner allowed the remaining checks on the live project with the two test accounts, and allowed deleting the test World afterwards ("Yes, run them"). **An emulator is not a phone.**
+
+- **Baseline on 2026-11-26** (no app code changed since 2026-11-21):
+  - `dart format --output=none --set-exit-if-changed .`: 182 files, 0 changed.
+  - `flutter analyze`: no issues.
+  - `flutter test --timeout 90s`: 341 of 341.
+- **Photo picker, passed:**
+  - Account A signed in and started an Art World, `[e2e] Emulator check 2`.
+  - "Add cover image" opened Android's own photo picker ("WORLDS will only have access to the photos you select"). It showed only the test image the agent had put on the emulator, a plain gradient PNG of 105 KB.
+  - Choosing it showed the cover in the editor, and the draft saved to the server ("Draft · Saved").
+  - In the database, one `world_assets` row points to a 14,192-byte `image/jpeg` in `world-media`, at `<creator id>/<World id>/<asset id>.jpg`. So the app re-encoded and shrank the image and stored it in the creator's folder for that World.
+- **Stopped there.** The app showed "WORLDS isn't responding" more than once: once after a plain switch to the Create tab, and again for more than 5 minutes after the photo was chosen. The evidence:
+  - The host had 0.6 GB free of 7.3 GB.
+  - The emulator's 2 GB was almost all in use, with about 1 GB in swap. Google's app, Play Store and Play services were among the busiest processes.
+  - The guest's CPU was mostly idle while the dialog was up.
+  - Typed text was dropped (the first title arrived as "[e2e] Em"), and Gboard opened its stylus tutorial on its own.
+  - The same APK on the same AVD finished a longer flow on 2026-11-24.
+
+  This points to the environment, but it does not prove it. No ANR stack trace was read. The emulator then closed on the owner's side.
+- **Clean-up:**
+  - The test draft was soft-deleted on 2026-11-30 (status `deleted`, as the app's `delete_world` does). Its cover file is still in the bucket, as with any World deleted in the app.
+  - The owner then chose to delete "Stepu" (D-044 follow-up, 2026-11-30). It was a Puzzle by the owner's account, published at 11:53:40 UTC on 2026-11-21, 7.3 m from where "Device check" stood, with no visits. Soft-deleted the same way.
+  - **No World on the development project is published now:** all 29 are `deleted`.
+- **An agent mistake, recorded:** while the app was stuck, the agent set Android's `hide_error_dialogs` to 1 on the emulator. Android then closed the app instead of asking. The setting was deleted again at once (it had been unset), and the app was restarted with the session kept.
+- **Still not covered:** editing and unpublishing a published World, saving, reporting, a creator page, TalkBack, large text on a device, a slow or missing network, any real-device measurement.
+- **Pushes:** commits on `phase-1-field-test` reached GitHub within a minute of being made: `0c7693c`, `eb21c9e` and `72d4e66`, each "update by push" from this computer. The agent did not push them, and no git hook or editor setting pushes automatically; VS Code only auto-fetches. Whoever pushes, each commit becomes public in the repository straight away.
 
 ## Emulator attempt of the Phase 1 spike (2026-11-26)
 
