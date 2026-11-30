@@ -106,7 +106,7 @@ Run by the agent on the same Pixel_9a emulator, with the same release APK as on 
   This points to the environment, but it does not prove it. No ANR stack trace was read. The emulator then closed on the owner's side.
 - **Clean-up:**
   - The test draft was soft-deleted on 2026-11-30 (status `deleted`, as the app's `delete_world` does). Its cover file is still in the bucket, as with any World deleted in the app.
-  - The owner then chose to delete "Stepu" (D-044 follow-up, 2026-11-30). It was a Puzzle by the owner's account, published at 11:53:40 UTC on 2026-11-21, 7.3 m from where "Device check" stood, with no visits. Soft-deleted the same way.
+  - Asked directly on 2026-11-30, the owner chose to delete "Stepu". It was a Puzzle by the owner's account, published at 11:53:40 UTC on 2026-11-21, 7.3 m from where "Device check" stood, with no visits. Soft-deleted the same way.
   - **No World on the development project is published now:** all 29 are `deleted`.
 - **An agent mistake, recorded:** while the app was stuck, the agent set Android's `hide_error_dialogs` to 1 on the emulator. Android then closed the app instead of asking. The setting was deleted again at once (it had been unset), and the app was restarted with the session kept.
 - **Still not covered:** editing and unpublishing a published World, saving, reporting, a creator page, TalkBack, large text on a device, a slow or missing network, any real-device measurement.
