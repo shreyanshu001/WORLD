@@ -10,8 +10,16 @@ import 'package:worlds/features/worlds/domain/content_block.dart';
 import 'package:worlds/features/worlds/domain/world_status.dart';
 
 /// A tiny valid JPEG header, enough for format detection.
+/// The smallest well-formed JPEG structure: SOI, a JFIF header, EOI. The
+/// editor checks an image's structure before upload, so a cut-off one would
+/// be refused.
 final testJpeg = PickedImage(
-  bytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10]),
+  bytes: Uint8List.fromList([
+    0xFF, 0xD8, // SOI
+    0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, // APP0 "JFIF\0"
+    0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00,
+    0xFF, 0xD9, // EOI
+  ]),
   format: ImageFormat.jpeg,
 );
 
@@ -29,6 +37,9 @@ class FakeWorldAuthoringRepository implements WorldAuthoringRepository {
   final unpublishes = <String>[];
   final deletes = <String>[];
   final uploads = <({String worldId, String assetId})>[];
+
+  /// The exact bytes of every upload, in order: what would reach storage.
+  final uploadedBytes = <Uint8List>[];
   final discarded = <String>[];
 
   /// Thrown, then cleared, by the next call of that kind.
@@ -178,6 +189,7 @@ class FakeWorldAuthoringRepository implements WorldAuthoringRepository {
     required PickedImage image,
   }) async {
     uploads.add((worldId: worldId, assetId: assetId));
+    uploadedBytes.add(image.bytes);
     await _tick();
     if (nextUploadError case final error?) {
       nextUploadError = null;

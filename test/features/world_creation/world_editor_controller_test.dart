@@ -1,10 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:worlds/core/errors/app_failure.dart';
 import 'package:worlds/core/location/location_providers.dart';
 import 'package:worlds/core/location/location_service.dart';
 import 'package:worlds/core/maps/map_types.dart';
+import 'package:worlds/core/media/image_metadata.dart';
 import 'package:worlds/core/media/media_providers.dart';
+import 'package:worlds/core/media/picked_image.dart';
 import 'package:worlds/features/auth/application/auth_providers.dart';
 import 'package:worlds/features/auth/domain/auth_user.dart';
 import 'package:worlds/features/world_creation/application/authoring_providers.dart';
@@ -20,6 +24,7 @@ import 'package:worlds/shared/models/world_category.dart';
 import '../../support/creation_fakes.dart';
 import '../../support/explore_fakes.dart';
 import '../../support/fakes.dart';
+import '../../support/image_fixtures.dart';
 
 void main() {
   const worldId = '11111111-1111-4111-8111-111111111111';
@@ -320,6 +325,37 @@ void main() {
     await editor().pickCover();
     expect(state().uploadError, const AppFailure.imageNotSupported());
     expect(repository.uploads, isEmpty);
+  });
+
+  test('a photo is uploaded without its location or other metadata', () async {
+    editor()
+      ..chooseCategory(WorldCategory.art)
+      ..updateTitle('Harbour Mural');
+    final photo = geotaggedJpeg();
+    picker.next = PickedImage(bytes: photo, format: ImageFormat.jpeg);
+
+    await editor().pickCover();
+
+    final sent = repository.uploadedBytes.single;
+    expect(sent, stripImageMetadata(photo, ImageFormat.jpeg));
+    expectNoSecrets(sent);
+    expect(state().draft!.coverAssetId, repository.uploads.single.assetId);
+  });
+
+  test('an image whose structure is not understood is refused', () async {
+    editor()
+      ..chooseCategory(WorldCategory.art)
+      ..updateTitle('Harbour Mural');
+    picker.next = PickedImage(
+      bytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10]),
+      format: ImageFormat.jpeg,
+    );
+
+    await editor().pickCover();
+
+    expect(state().uploadError, const AppFailure.imageNotSupported());
+    expect(repository.uploads, isEmpty);
+    expect(repository.saves, isEmpty);
   });
 
   test('cancelling the picker changes nothing', () async {

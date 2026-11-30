@@ -5,7 +5,7 @@
 > - **Accepted risks stated plainly:** no backups (D-042) and the soft deletes below. Change the text if you change those decisions.
 > - **Accuracy:** each statement matches the build merged in `main` on 2026-11-21. Recheck it if the app changes before the pilot.
 > - **Scope:** this is not a legal privacy policy. If testers are outside your own circle, get one written.
-> - **Open question, photo location:** whether a photo's embedded GPS location reaches the server is not established. The image plugin copies GPS tags into the resized photo when they are present. Android's documentation does not say whether its photo picker removes them first. Check on a phone with a geotagged photo before the pilot (see `docs/PROGRESS.md`). Until then the notice tells testers to assume the location goes with the photo.
+> - **Photo location:** since 2026-11-30 the app removes a photo's embedded location and other metadata before upload, keeping only its orientation. This is tested on real geotagged photos, but not yet on a phone. The photo line below assumes that build; confirm it on a phone before testers see it.
 
 ---
 
@@ -29,7 +29,7 @@ Thank you for trying WORLDS. This is an early test with a small group. Here is w
 - **Finding Worlds:** your phone's position is used to search for Worlds near you and is not saved.
 - **Unlocking a World:** your position is sent once to check that you are close enough, and is not saved. What is saved is that your account unlocked that World, when, and how many times. Because the World's place is known, **that record shows that you were at that place at that time.** Only you can see it in the app; the people running the test can see it in the database.
 - **Publishing a World:** the place you choose is saved with it, and anyone using the app can see it on the map. Choose a public place that is safe to reach, not your home.
-- **Photos:** a photo can hold the place where it was taken. Assume that location is uploaded with the photo. If you don't want that, turn off location tagging in your camera before taking it, or use a photo without it.
+- **Photos:** a photo can hold the place where it was taken. WORLDS removes that, and the other hidden details a photo carries, before uploading it; only the picture is sent. What the picture itself shows is up to you.
 
 ### What you make and do
 These are saved with your account:

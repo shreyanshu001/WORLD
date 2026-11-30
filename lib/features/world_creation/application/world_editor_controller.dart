@@ -5,6 +5,7 @@ import 'package:worlds/core/errors/app_failure.dart';
 import 'package:worlds/core/location/location_providers.dart';
 import 'package:worlds/core/location/location_service.dart';
 import 'package:worlds/core/maps/map_types.dart';
+import 'package:worlds/core/media/image_metadata.dart';
 import 'package:worlds/core/media/media_providers.dart';
 import 'package:worlds/core/media/picked_image.dart';
 import 'package:worlds/core/utils/uuid.dart';
@@ -517,10 +518,23 @@ class WorldEditorController extends Notifier<WorldEditorState> {
       return;
     }
     if (image == null || !ref.mounted) return;
+    // A photo can carry where it was taken. Nothing but the picture (and its
+    // orientation) is uploaded; an image whose structure is not understood
+    // is refused rather than sent with unknown metadata.
+    final PickedImage clean;
+    try {
+      clean = PickedImage(
+        bytes: stripImageMetadata(image.bytes, image.format),
+        format: image.format,
+      );
+    } on UnreadableImageException {
+      state = state.copyWith(uploadError: const AppFailure.imageNotSupported());
+      return;
+    }
     // Files go into the World's own folder, which the server only allows
     // once the World exists.
     if (!state.existsOnServer && !await save()) return;
-    await _upload(target, newUuid(), image, apply);
+    await _upload(target, newUuid(), clean, apply);
   }
 
   Future<void> _upload(

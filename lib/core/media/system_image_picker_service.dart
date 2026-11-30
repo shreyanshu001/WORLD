@@ -5,7 +5,10 @@ import 'package:worlds/core/media/picked_image.dart';
 
 /// [ImagePickerService] backed by Android's system photo picker, which
 /// needs no storage or media permission. The picker resizes and re-encodes
-/// the photo before the app sees it.
+/// the photo before the app sees it, but copies the original's Exif data
+/// (GPS position included) into the result, and passes some files through
+/// untouched. The editor therefore strips metadata before any upload
+/// (`stripImageMetadata`).
 class SystemImagePickerService implements ImagePickerService {
   SystemImagePickerService([ImagePicker? picker])
     : _picker = picker ?? ImagePicker();
