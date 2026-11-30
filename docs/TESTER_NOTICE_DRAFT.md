@@ -5,6 +5,7 @@
 > - **Accepted risks stated plainly:** no backups (D-042) and the soft deletes below. Change the text if you change those decisions.
 > - **Accuracy:** each statement matches the build merged in `main` on 2026-11-21. Recheck it if the app changes before the pilot.
 > - **Scope:** this is not a legal privacy policy. If testers are outside your own circle, get one written.
+> - **Open question, photo location:** whether a photo's embedded GPS location reaches the server is not established. The image plugin copies GPS tags into the resized photo when they are present. Android's documentation does not say whether its photo picker removes them first. Check on a phone with a geotagged photo before the pilot (see `docs/PROGRESS.md`). Until then the notice tells testers to assume the location goes with the photo.
 
 ---
 
@@ -16,13 +17,19 @@ Thank you for trying WORLDS. This is an early test with a small group. Here is w
 
 ### Your account
 - You sign up with an email address and a password, and choose a username.
-- Other testers see your username and the Worlds you publish. They never see your email address.
+- Anyone using the app can see your username and the Worlds you publish, even without signing in. Nobody sees your email address.
 
 ### Your location
-- WORLDS asks for your location only when you tap "Find Worlds near me" or "Check my location" on a World. It never tracks you in the background.
+- WORLDS asks for your location only when you tap one of three buttons:
+  - "Find Worlds near me" on the map;
+  - "Check my location" on a World;
+  - "Use my location" while placing a World you are making.
+
+  It never tracks you in the background.
 - **Finding Worlds:** your phone's position is used to search for Worlds near you and is not saved.
-- **Unlocking a World:** your position is sent once to check that you are close enough. The position itself is not saved. What is saved is that your account unlocked that World, when, and how many times.
-- **Publishing a World:** the place you choose is saved with it, and every tester can see it on the map. Choose a public place that is safe to reach, not your home.
+- **Unlocking a World:** your position is sent once to check that you are close enough, and is not saved. What is saved is that your account unlocked that World, when, and how many times. Because the World's place is known, **that record shows that you were at that place at that time.** Only you can see it in the app; the people running the test can see it in the database.
+- **Publishing a World:** the place you choose is saved with it, and anyone using the app can see it on the map. Choose a public place that is safe to reach, not your home.
+- **Photos:** a photo can hold the place where it was taken. Assume that location is uploaded with the photo. If you don't want that, turn off location tagging in your camera before taking it, or use a photo without it.
 
 ### What you make and do
 These are saved with your account:
@@ -49,6 +56,6 @@ No advertising or analytics companies receive anything, and the app reads no dev
 - **Keep your eyes up.** Do not use the app while walking into traffic, and stay off private or unsafe property.
 
 ### How long we keep it
-[To decide. For example: usage counts for 90 days, which the app already does; accounts and Worlds until the end of the pilot plus a set period, then deleted.]
+[To decide. For example: accounts and Worlds until the end of the pilot plus a set period, then deleted. Usage counts older than 90 days are cleared, but only when someone next opens the app; if nobody does, they stay until we delete them.]
 
 By continuing you agree to take part on these terms. You can stop and ask us to delete your account at any time.

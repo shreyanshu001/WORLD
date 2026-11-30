@@ -75,6 +75,10 @@ Shared-AR direction, 2026-11-23:
   - **Field resources:** "None yet". No ARCore-certified phones, Google Cloud project or test sites. The spike is written and built now; on-site testing waits.
   - **Later the same day:** the owner merged the spike into `main` (pull request #14) before any field test. That is the owner's call and replaces "never merged into `main` without approval". The spike remains a separate app, the Flutter app does not use it, and the Phase 2 gate (owner accepts the field results) is unchanged.
   - **Restrictive default, not chosen by the owner:** no 3D model was chosen, so the spike draws a measurement pin labelled DEBUG at the anchor. It renders a GLB only when the owner supplies a licensed one.
+  - **Later answers (2026-11-26 and 2026-11-30), asked directly:**
+    - **"Device check":** "Delete it now". This replaces "I'll unpublish/delete it" above. The agent soft-deleted it on 2026-11-26, the same change as the app's `delete_world`.
+    - **Live checks:** "Yes, run them". This allowed the remaining emulator checks with the two test accounts, the test World to be deleted afterwards.
+    - **"Stepu":** "Delete it". A World by the owner's account, 7.3 m from "Device check". Soft-deleted on 2026-11-30.
 
 - **D-045 Google Cloud project for the spike (owner decision, 2026-11-23):** the owner reached the Google Cloud project-creation limit. The spike's Android OAuth client lives in one of the owner's existing projects, a Firebase project of an earlier app that is not live and that the owner is retiring. The owner has no budget (no billing account wanted). Accepted with it: if that project ever has a billing account linked, ARCore usage would be billed there, so its billing status must be checked. Its old Firebase credentials are not used by WORLDS. Project and client ids are kept out of this public repository.
 
